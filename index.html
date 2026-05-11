@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Andrade | Multimedia Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind for utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4ADE80',
+                        'bg-main': 'var(--bg-main)',
+                        'text-main': 'var(--text-main)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SheetJS for Excel functionality -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particle-canvas" class="fixed inset-0 -z-30 pointer-events-none"></canvas>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar hidden md:flex">
+        <div class="mb-12">
+            <div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center transform rotate-12 shadow-[0_0_20px_rgba(74,222,128,0.5)]">
+                <i data-lucide="zap" class="text-black"></i>
+            </div>
+        </div>
+        <nav class="flex-1 flex flex-col items-center">
+            <a href="#hero" class="nav-link active" title="Inicio" data-i18n="nav_home"><i data-lucide="home"></i></a>
+            <a href="#services" class="nav-link" title="Servicios" data-i18n="nav_services"><i data-lucide="layers"></i></a>
+            <a href="#gallery" class="nav-link" title="Portafolio" data-i18n="nav_portfolio"><i data-lucide="grid"></i></a>
+            <a href="#testimonials" class="nav-link" title="Testimonios" data-i18n="nav_testimonials"><i data-lucide="users"></i></a>
+            <a href="#contact" class="nav-link" title="Contacto" data-i18n="nav_contact"><i data-lucide="mail"></i></a>
+        </nav>
+        <div class="mt-auto flex flex-col items-center gap-4 pb-4">
+            <button id="lang-toggle" class="nav-link text-sm font-bold" title="Cambiar Idioma">
+                ES
+            </button>
+            <button id="theme-toggle" class="nav-link" title="Cambiar Tema">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="md:ml-20">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex flex-col justify-center px-8 md:px-20 overflow-hidden">
+            <!-- Main Background Image (Blurred) -->
+            <div class="absolute inset-0 -z-20">
+                <img src="imagenes/fondo .jpg" alt="Background" class="w-full h-full object-cover blur-[10px] opacity-40 scale-110">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-bg-main to-bg-main"></div>
+            </div>
+            
+            <!-- Animated Glows -->
+            <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+                <div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] animate-pulse"></div>
+                <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px]"></div>
+            </div>
+
+            <div class="max-w-5xl reveal">
+                <span class="inline-block px-4 py-1 rounded-full glass text-primary text-sm font-semibold mb-6 tracking-wider uppercase border-primary/20" data-i18n="hero_tag">
+                    Ingeniero Multimedia & Artista Digital
+                </span>
+                <h1 class="editorial-title mb-8" data-i18n="hero_title">
+                    No compitas. <br>
+                    <span class="gradient-text">Destaca.</span>
+                </h1>
+                <p class="hero-subtext mb-12" data-i18n="hero_subtitle">
+                    Arte digital con emoción y propósito. Transformo ideas en experiencias visuales donde el arte y la tecnología se conectan para dejar huella.
+                </p>
+                
+                <div class="flex flex-wrap gap-6">
+                    <a href="#contact" class="px-8 py-4 bg-primary text-black font-bold rounded-2xl hover:scale-105 transition-transform shadow-[0_0_30px_rgba(74,222,128,0.3)]" data-i18n="hero_cta">
+                        Hablemos de tu proyecto
+                    </a>
+                    <a href="#gallery" class="px-8 py-4 glass font-semibold rounded-2xl hover:bg-primary/10 transition-colors" data-i18n="hero_secondary">
+                        Ver trabajos
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Avatar (No Box, Larger) -->
+            <div class="absolute right-[0%] bottom-0 hidden xl:block reveal h-[95%] z-0 pointer-events-none" style="animation-delay: 0.3s;">
+                <div class="relative h-full group/avatar pointer-events-auto cursor-pointer">
+                    <!-- Normal Avatar -->
+                    <img src="imagenes/avatar normal .png" alt="Kevin Normal" class="h-full w-auto object-contain transition-opacity duration-300 group-hover/avatar:opacity-0">
+                    <!-- Hover Avatar (Saludando) -->
+                    <img src="imagenes/avatr saludando .png" alt="Kevin Saludando" class="absolute inset-0 h-full w-auto object-contain opacity-0 transition-opacity duration-300 group-hover/avatar:opacity-100">
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section-padding">
+            <div class="container-wide">
+                <div class="mb-20 text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="services_title">Especialidades</h2>
+                    <p class="text-zinc-500" data-i18n="services_subtitle">Servicios diseñados para cautivar y destacar en el entorno digital.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="glass-card p-10 rounded-[40px] text-center group">
+                        <div class="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="palette" size="32"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="service1_title">Diseño Multimedia</h3>
+                        <p class="text-zinc-500" data-i18n="service1_desc">Creación de piezas gráficas, branding y contenido visual con un enfoque artístico único.</p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="glass-card p-10 rounded-[40px] text-center group">
+                        <div class="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="code" size="32"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="service2_title">Programación</h3>
+                        <p class="text-zinc-500" data-i18n="service2_desc">Desarrollo de software robusto y soluciones tecnológicas adaptadas a tus necesidades.</p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="glass-card p-10 rounded-[40px] text-center group">
+                        <div class="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="gamepad-2" size="32"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="service3_title">Videojuegos</h3>
+                        <p class="text-zinc-500" data-i18n="service3_desc">Diseño y desarrollo de experiencias lúdicas inmersivas utilizando tecnologías de vanguardia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Gallery (Slider) -->
+        <section id="gallery" class="section-padding overflow-hidden">
+            <div class="container-wide">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="gallery_title">Proyectos Destacados</h2>
+                        <p class="text-zinc-500" data-i18n="gallery_subtitle">Desliza para explorar. Usa el icono para ampliar.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="slider-play-pause" class="w-12 h-12 glass flex items-center justify-center rounded-full hover:bg-primary hover:text-black transition-colors" title="Reproducción Automática">
+                            <i data-lucide="pause" id="play-pause-icon"></i>
+                        </button>
+                        <button id="slider-prev" class="w-12 h-12 glass flex items-center justify-center rounded-full hover:bg-primary hover:text-black transition-colors">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <button id="slider-next" class="w-12 h-12 glass flex items-center justify-center rounded-full hover:bg-primary hover:text-black transition-colors">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Slider Wrapper -->
+                <div id="projects-slider" class="flex gap-8 overflow-x-auto pb-12 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                    <!-- Project 1 -->
+                    <div class="min-w-[350px] md:min-w-[450px] glass-card overflow-hidden group snap-center relative">
+                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+                            <img src="imagenes/diseño de etiquetas.jpg" alt="Diseño de Etiquetas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-bold mb-1" data-i18n="proj1_title">Diseño de Etiquetas</h4>
+                                <p class="text-sm text-zinc-500" data-i18n="proj1_desc">Identidad visual premium</p>
+                            </div>
+                            <button class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary lightbox-trigger">
+                                <i data-lucide="maximize-2" size="18"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="min-w-[350px] md:min-w-[450px] glass-card overflow-hidden group snap-center relative">
+                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+                            <img src="imagenes/diseño de poster.jpg" alt="Diseño de Poster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-bold mb-1" data-i18n="proj2_title">Diseño de Poster</h4>
+                                <p class="text-sm text-zinc-500" data-i18n="proj2_desc">Concepto artístico publicitario</p>
+                            </div>
+                            <button class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary lightbox-trigger">
+                                <i data-lucide="maximize-2" size="18"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="min-w-[350px] md:min-w-[450px] glass-card overflow-hidden group snap-center relative">
+                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+                            <img src="imagenes/diseño editorial .jpg" alt="Diseño Editorial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-bold mb-1" data-i18n="proj3_title">Diseño Editorial</h4>
+                                <p class="text-sm text-zinc-500" data-i18n="proj3_desc">Maquetación artística</p>
+                            </div>
+                            <button class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary lightbox-trigger">
+                                <i data-lucide="maximize-2" size="18"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 4 -->
+                    <div class="min-w-[350px] md:min-w-[450px] glass-card overflow-hidden group snap-center relative">
+                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+                            <img src="imagenes/modelado 3d.jpg" alt="Modelado 3D" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-bold mb-1" data-i18n="proj4_title">Modelado 3D</h4>
+                                <p class="text-sm text-zinc-500" data-i18n="proj4_desc">Entornos interactivos</p>
+                            </div>
+                            <button class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary lightbox-trigger">
+                                <i data-lucide="maximize-2" size="18"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 5 -->
+                    <div class="min-w-[350px] md:min-w-[450px] glass-card overflow-hidden group snap-center relative">
+                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
+                            <img src="imagenes/pixelart.jpg" alt="Pixel Art" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-bold mb-1" data-i18n="proj5_title">Pixel Art</h4>
+                                <p class="text-sm text-zinc-500" data-i18n="proj5_desc">Estilo retro moderno</p>
+                            </div>
+                            <button class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary lightbox-trigger">
+                                <i data-lucide="maximize-2" size="18"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section-padding bg-bg-secondary/30">
+            <div class="container-wide">
+                <div class="mb-16 text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="test_title">Lo que dicen mis clientes</h2>
+                    <p class="text-zinc-500" data-i18n="test_subtitle">Historias de éxito y colaboración.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="glass-card p-10 rounded-[40px] flex flex-col justify-between">
+                        <p class="text-lg italic mb-8" data-i18n="test1_quote">"El trabajo de Kevin superó todas nuestras expectativas. Su capacidad para mezclar arte y tecnología es sencillamente asombrosa."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Client" class="w-12 h-12 rounded-full border-2 border-primary">
+                            <div>
+                                <h5 class="font-bold">Elena Rodriguez</h5>
+                                <p class="text-sm text-zinc-500" data-i18n="test1_role">Directora Creativa, Artic Studio</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="glass-card p-10 rounded-[40px] flex flex-col justify-between">
+                        <p class="text-lg italic mb-8" data-i18n="test2_quote">"Buscábamos algo que tuviera 'alma' y Kevin lo logró desde el primer boceto. Es un artista digital de primer nivel."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=a04258114e29026702d" alt="Client" class="w-12 h-12 rounded-full border-2 border-primary">
+                            <div>
+                                <h5 class="font-bold">Marco Tulio</h5>
+                                <p class="text-sm text-zinc-500" data-i18n="test2_role">Fundador, Indie Games Co.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="glass-card p-10 rounded-[40px] flex flex-col justify-between">
+                        <p class="text-lg italic mb-8" data-i18n="test3_quote">"Impresionante dominio técnico y una sensibilidad estética envidiable. Sin duda volveremos a trabajar con él."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=a042581f4e29026708c" alt="Client" class="w-12 h-12 rounded-full border-2 border-primary">
+                            <div>
+                                <h5 class="font-bold">Sofía Martínez</h5>
+                                <p class="text-sm text-zinc-500" data-i18n="test3_role">Marketing Lead, TechVision</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding bg-zinc-950/10">
+            <div class="container-wide">
+                <div class="glass-card rounded-[60px] p-8 md:p-20 flex flex-col lg:flex-row gap-16 overflow-hidden relative border-white/5">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] -z-10"></div>
+                    
+                    <div class="flex-1">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-8" data-i18n="contact_title">¿Tienes una <br>gran idea?</h2>
+                        <p class="text-xl text-zinc-400 mb-12" data-i18n="contact_subtitle">Cuéntame sobre tu proyecto y creemos algo extraordinario juntos.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 glass flex items-center justify-center rounded-xl text-primary">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <span>Cúcuta, Colombia</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 glass flex items-center justify-center rounded-xl text-primary">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <span>KevinDiseños@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 glass p-8 md:p-12 rounded-[40px] border-white/5">
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-zinc-500 mb-2" data-i18n="form_name">Nombre</label>
+                                    <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 focus:border-primary outline-none transition-colors" data-i18n-placeholder="form_name_ph" placeholder="Tu nombre">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-zinc-500 mb-2" data-i18n="form_email">Email</label>
+                                    <input type="email" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 focus:border-primary outline-none transition-colors" data-i18n-placeholder="form_email_ph" placeholder="tu@email.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-zinc-500 mb-2" data-i18n="form_message">Mensaje</label>
+                                <textarea rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 focus:border-primary outline-none transition-colors" data-i18n-placeholder="form_message_ph" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+                            </div>
+                            <button class="w-full py-4 bg-primary text-black font-bold rounded-xl hover:scale-[1.02] transition-transform" data-i18n="form_btn">
+                                Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 text-center text-zinc-600 text-sm border-t border-white/5">
+            <p data-i18n="footer">© 2026 Kevin Andrade. Diseñado con alma en Cúcuta, Colombia.</p>
+        </footer>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <img id="lightbox-img" src="" alt="Ampliada">
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/3159297157" class="wa-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <script>
+        // Translations Dictionary
+        const translations = {
+            es: {
+                nav_home: "Inicio",
+                nav_services: "Servicios",
+                nav_portfolio: "Portafolio",
+                nav_testimonials: "Testimonios",
+                nav_contact: "Contacto",
+                hero_tag: "Ingeniero Multimedia & Artista Digital",
+                hero_title: 'No compitas. <br><span class="gradient-text">Destaca.</span>',
+                hero_subtitle: "Arte digital con emoción y propósito. Transformo ideas en experiencias visuales donde el arte y la tecnología se conectan para dejar huella.",
+                hero_cta: "Hablemos de tu proyecto",
+                hero_secondary: "Ver trabajos",
+                services_title: "Especialidades",
+                services_subtitle: "Servicios diseñados para cautivar y destacar en el entorno digital.",
+                service1_title: "Diseño Multimedia",
+                service1_desc: "Creación de piezas gráficas, branding y contenido visual con un enfoque artístico único.",
+                service2_title: "Programación",
+                service2_desc: "Desarrollo de software robusto y soluciones tecnológicas adaptadas a tus necesidades.",
+                service3_title: "Videojuegos",
+                service3_desc: "Diseño y desarrollo de experiencias lúdicas inmersivas utilizando tecnologías de vanguardia.",
+                gallery_title: "Proyectos Destacados",
+                gallery_subtitle: "Desliza para explorar. Usa el icono para ampliar.",
+                proj1_title: "Diseño de Etiquetas",
+                proj1_desc: "Identidad visual premium",
+                proj2_title: "Diseño de Poster",
+                proj2_desc: "Concepto artístico publicitario",
+                proj3_title: "Diseño Editorial",
+                proj3_desc: "Maquetación artística",
+                proj4_title: "Modelado 3D",
+                proj4_desc: "Entornos interactivos",
+                proj5_title: "Pixel Art",
+                proj5_desc: "Estilo retro moderno",
+                test_title: "Lo que dicen mis clientes",
+                test_subtitle: "Historias de éxito y colaboración.",
+                test1_quote: '"El trabajo de Kevin superó todas nuestras expectativas. Su capacidad para mezclar arte y tecnología es sencillamente asombrosa."',
+                test1_role: "Directora Creativa, Artic Studio",
+                test2_quote: '"Buscábamos algo que tuviera \'alma\' y Kevin lo logró desde el primer boceto. Es un artista digital de primer nivel."',
+                test2_role: "Fundador, Indie Games Co.",
+                test3_quote: '"Impresionante dominio técnico y una sensibilidad estética envidiable. Sin duda volveremos a trabajar con él."',
+                test3_role: "Marketing Lead, TechVision",
+                contact_title: "¿Tienes una <br>gran idea?",
+                contact_subtitle: "Cuéntame sobre tu proyecto y creemos algo extraordinario juntos.",
+                form_name: "Nombre",
+                form_name_ph: "Tu nombre",
+                form_email: "Email",
+                form_email_ph: "tu@email.com",
+                form_message: "Mensaje",
+                form_message_ph: "Cuéntame sobre tu proyecto...",
+                form_btn: "Enviar mensaje",
+                form_success: "¡Mensaje Enviado!",
+                footer: "© 2026 Kevin Andrade. Diseñado con alma en Cúcuta, Colombia."
+            },
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_portfolio: "Portfolio",
+                nav_testimonials: "Testimonials",
+                nav_contact: "Contact",
+                hero_tag: "Multimedia Engineer & Digital Artist",
+                hero_title: 'Don\'t compete. <br><span class="gradient-text">Stand out.</span>',
+                hero_subtitle: "Digital art with emotion and purpose. I transform ideas into visual experiences where art and technology connect to leave a mark.",
+                hero_cta: "Let's talk about your project",
+                hero_secondary: "View works",
+                services_title: "Core Competencies",
+                services_subtitle: "Services designed to captivate and stand out in the digital landscape.",
+                service1_title: "Multimedia Design",
+                service1_desc: "Creating graphic pieces, branding, and visual content with a unique artistic approach.",
+                service2_title: "Programming",
+                service2_desc: "Robust software development and technological solutions tailored to your needs.",
+                service3_title: "Game Development",
+                service3_desc: "Designing and developing immersive playful experiences using cutting-edge technologies.",
+                gallery_title: "Featured Projects",
+                gallery_subtitle: "Slide to explore. Use the icon to expand.",
+                proj1_title: "Label Design",
+                proj1_desc: "Premium visual identity",
+                proj2_title: "Poster Design",
+                proj2_desc: "Artistic advertising concept",
+                proj3_title: "Editorial Design",
+                proj3_desc: "Artistic layout",
+                proj4_title: "3D Modeling",
+                proj4_desc: "Interactive environments",
+                proj5_title: "Pixel Art",
+                proj5_desc: "Modern retro style",
+                test_title: "What my clients say",
+                test_subtitle: "Stories of success and collaboration.",
+                test1_quote: '"Kevin\'s work exceeded all our expectations. His ability to blend art and technology is simply amazing."',
+                test1_role: "Creative Director, Artic Studio",
+                test2_quote: '"We were looking for something with \'soul\' and Kevin achieved it from the first sketch. He is a top-tier digital artist."',
+                test2_role: "Founder, Indie Games Co.",
+                test3_quote: '"Impressive technical mastery and an enviable aesthetic sensitivity. We will definitely work with him again."',
+                test3_role: "Marketing Lead, TechVision",
+                contact_title: "Have a <br>great idea?",
+                contact_subtitle: "Tell me about your project and let's create something extraordinary together.",
+                form_name: "Name",
+                form_name_ph: "Your name",
+                form_email: "Email",
+                form_email_ph: "your@email.com",
+                form_message: "Message",
+                form_message_ph: "Tell me about your project...",
+                form_btn: "Send Message",
+                form_success: "Message Sent!",
+                footer: "© 2026 Kevin Andrade. Designed with soul in Cúcuta, Colombia."
+            }
+        };
+
+        let currentLang = 'es';
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    // If it's a nav link, update the title/tooltip instead of innerHTML
+                    if (el.classList.contains('nav-link') && el.tagName === 'A') {
+                        el.setAttribute('title', translations[currentLang][key]);
+                    } else {
+                        el.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+
+            document.getElementById('lang-toggle').innerText = currentLang === 'es' ? 'ES' : 'EN';
+            // Re-initialize icons just in case
+            lucide.createIcons();
+        }
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            updateLanguage();
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            themeIcon.setAttribute('data-lucide', newTheme === 'dark' ? 'moon' : 'sun');
+            lucide.createIcons();
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const triggers = document.querySelectorAll('.lightbox-trigger');
+
+        triggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const parent = trigger.closest('.glass-card') || trigger.closest('.min-w-\\[350px\\]');
+                const img = parent.querySelector('img');
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Slider Functionality
+        const slider = document.getElementById('projects-slider');
+        const nextBtn = document.getElementById('slider-next');
+        const prevBtn = document.getElementById('slider-prev');
+        const playPauseBtn = document.getElementById('slider-play-pause');
+        const playPauseIcon = document.getElementById('play-pause-icon');
+        
+        let autoPlayInterval;
+        let isPlaying = true;
+
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(() => {
+                if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: 450, behavior: 'smooth' });
+                }
+            }, 3000);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                startAutoPlay();
+                playPauseIcon.setAttribute('data-lucide', 'pause');
+            } else {
+                stopAutoPlay();
+                playPauseIcon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: 450, behavior: 'smooth' });
+            if (isPlaying) {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: -450, behavior: 'smooth' });
+            if (isPlaying) {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+        });
+
+        startAutoPlay();
+
+        // Contact Form Handling
+        const contactForm = document.querySelector('#contact form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                Name: contactForm.querySelector('input[type="text"]').value,
+                Email: contactForm.querySelector('input[type="email"]').value,
+                Message: contactForm.querySelector('textarea').value,
+                Date: new Date().toLocaleString()
+            };
+
+            let leads = JSON.parse(localStorage.getItem('portfolio_leads') || '[]');
+            leads.push(formData);
+            localStorage.setItem('portfolio_leads', JSON.stringify(leads));
+
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = translations[currentLang].form_success;
+            btn.classList.add('bg-blue-500');
+            btn.classList.remove('bg-primary');
+            
+            setTimeout(() => {
+                btn.innerText = translations[currentLang].form_btn;
+                btn.classList.remove('bg-blue-500');
+                btn.classList.add('bg-primary');
+                contactForm.reset();
+            }, 3000);
+        });
+
+        // Sidebar Active State
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href')?.includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Particle System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = Math.floor(window.innerWidth / 10);
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedY: Math.random() * 1 + 0.5,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const color = isDark ? '74, 222, 128' : '22, 163, 74';
+
+            particles.forEach(p => {
+                ctx.fillStyle = `rgba(${color}, ${p.opacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += p.speedY;
+                if (p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
